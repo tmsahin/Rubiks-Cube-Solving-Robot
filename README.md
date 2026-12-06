@@ -11,7 +11,13 @@ Kociemba solver on a PC, the same hardware solved a cube in 2.48 seconds (see
 > open-loop (no sensors), which has consequences described under
 > [Limitations](#limitations).
 
-<!-- TODO: add a photo or GIF of the robot here, and a link to the video -->
+<p align="center">
+  <img src="docs/images/robot-overview.jpg" alt="The robot: an aluminium frame with six stepper motors, each holding one face of a Rubik's cube" width="720">
+</p>
+
+The robot as built: an aluminium extrusion frame with 3D-printed motor
+brackets. Six stepper motors, one per face, are coupled to the cube through
+flexible shaft couplings.
 
 ## How it works
 
@@ -29,6 +35,23 @@ Kociemba solver on a PC, the same hardware solved a cube in 2.48 seconds (see
 
 There is no camera or colour sensor: the robot never looks at the cube. It
 trusts that the model matches reality.
+
+## Electronics
+
+<table>
+  <tr>
+    <td width="40%" align="center">
+      <img src="docs/images/driver-board.jpg" alt="Soldered driver board with six heat-sinked stepper driver modules">
+    </td>
+    <td width="60%" align="center">
+      <img src="docs/images/prototype-wiring.jpg" alt="Jumper-wire prototype wiring between the driver board and the STM32 board">
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Soldered driver board: six heat-sinked stepper driver modules with capacitors and header pins.</sub></td>
+    <td align="center"><sub>Prototype wiring between the driver board and the STM32 board, done with jumper wires.</sub></td>
+  </tr>
+</table>
 
 ## Repository layout
 
@@ -101,8 +124,8 @@ entirely on the STM32.
 
 * Colour sensing (camera) to read the real cube state and to detect slips.
 * Optimised solving (fewer moves) and timer-driven step generation.
-* Measured solve times for the built-in solver, and photos/video of the
-  finished robot.
+* Measured solve times for the built-in solver, and a video of the robot
+  solving a cube.
 * Publishing the PC-side Kociemba setup and the UART receiver.
 
 ## Licence
