@@ -1,3 +1,97 @@
 # Rubik's Cube Solving Robot
 
-Full documentation, code, and CAD files coming soon. Stay tuned!
+A robot that scrambles a 3x3 Rubik's cube and solves it again, using six
+stepper motors (one per face) and a layer-by-layer ("beginner's method")
+solver that I wrote in C. It runs on an STM32F746G-DISCO board with a touch
+screen: one button scrambles the cube, the other solves it.
+
+> **Status: testing phase.** The solver is tested in simulation. The robot is
+> open-loop (no sensors), which has consequences described under
+> [Limitations](#limitations).
+
+<!-- TODO: add a photo or GIF of the robot here, and a link to the video -->
+
+## How it works
+
+1. The firmware keeps a software model of the cube (`char cube[6][3][3]`,
+   faces U, R, F, L, B, D with centres W, R, G, O, B, Y).
+2. The model **starts in the solved state** when the board boots. The physical
+   cube must be solved at that moment too.
+3. **Scramble** applies 30 random moves. Every move updates the model and turns
+   the corresponding motor, so the model and the real cube stay in step.
+4. **Solve** runs the solver on the model. It works in 7 steps: white cross,
+   white corners, second layer, yellow cross, yellow edges, yellow corner
+   positions, yellow corner orientations. Each move it chooses is applied to
+   the model and executed by the motors.
+5. When finished, the screen shows the solve time and the number of moves.
+
+There is no camera or colour sensor: the robot never looks at the cube. It
+trusts that the model matches reality.
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| [`simulation/`](simulation) | The cube model and solver as a plain C program for a PC, with automated tests |
+| [`firmware/`](firmware) | STM32CubeIDE project for the robot (touch UI, motor control, same solver) |
+| [`hardware/`](hardware) | 3D-printable parts, pin map, motion timing |
+
+## Try the simulation
+
+Needs a C compiler and CMake.
+
+```
+cmake -S simulation -B build
+cmake --build build
+./build/rubiks_sim          # scrambles a virtual cube and solves it step by step
+ctest --test-dir build --output-on-failure
+```
+
+(On Windows with Visual Studio the executables are in `build/Debug/`.)
+
+## Results
+
+From the automated tests in `simulation/tests/test_solver.c`:
+
+| Check | Result |
+|---|---|
+| 5000 pseudo-random scrambles of 5-50 moves (fixed seed) | **5000 / 5000 solved** |
+| Moves per solve (a half turn such as `U2` counts as 1) | average 131.5, maximum 192 |
+| Move identities (`X X' = identity`, `(R U R' U')` has order 6, ...) | pass |
+| `scramble_cube` then `undo_scramble` restores a solved cube | pass |
+| Memory/undefined-behaviour check (AddressSanitizer, UBSan) | clean |
+
+The solver averages about 110 quarter turns and 22 half turns per solve. With
+the step timing in `cube_executor.c` (49 us step pulses, 69 ms pause per move),
+that is roughly **15 seconds of motor time per solve** (up to about 22 s for the
+longest solves). This is calculated from the constants, not measured on the
+robot yet.
+
+## Limitations
+
+* **Open loop.** If a motor skips steps, a cube face slips, or the cube is not
+  solved when the board boots, the model no longer matches the real cube and the
+  solve will fail. There is no way for the robot to detect this.
+* **The cube must be solved at power-up.** The model is not stored and always
+  starts solved; to scramble by hand you would need a way to enter the state.
+* **Long solutions.** The beginner's method averages about 130 moves; an
+  optimal solution is at most 20 moves (half-turn metric). This was a
+  deliberate choice to write the solver myself rather than use an existing
+  one.
+* **Blocking motor control.** Step pulses are generated with busy-wait delays
+  in software, so the CPU does nothing else while a move runs.
+* **Firmware not built in CI.** Only the simulation is built and tested
+  automatically here.
+
+## Future work
+
+* Colour sensing (camera) to read the real cube state and to detect slips.
+* Optimised solving (fewer moves) and timer-driven step generation.
+* Measured solve times and photos/video of the finished robot.
+
+## Licence
+
+* Code (`simulation/`, and my files in `firmware/Core/`): [MIT](LICENSE).
+* 3D models and hardware documents: [CC BY 4.0](hardware/LICENSE.md).
+* STMicroelectronics-generated files keep their own licences; see
+  [THIRD_PARTY.md](THIRD_PARTY.md).

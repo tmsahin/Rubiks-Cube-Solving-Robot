@@ -1,0 +1,23 @@
+# Build output
+build/
+cmake-build-*/
+Debug/
+Release/
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+*.exe
+
+# IDE / editor
+.idea/
+.vscode/
+*.launch
+.settings/
+
+# OS metadata (macOS, Windows)
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
