@@ -3,7 +3,9 @@
 A robot that scrambles a 3x3 Rubik's cube and solves it again, using six
 stepper motors (one per face) and a layer-by-layer ("beginner's method")
 solver that I wrote in C. It runs on an STM32F746G-DISCO board with a touch
-screen: one button scrambles the cube, the other solves it.
+screen: one button scrambles the cube, the other solves it. With an external
+Kociemba solver on a PC, the same hardware solved a cube in 2.48 seconds (see
+[Results](#results)).
 
 > **Status: testing phase.** The solver is tested in simulation. The robot is
 > open-loop (no sensors), which has consequences described under
@@ -68,6 +70,16 @@ pause per move), that is **about 15 seconds of motor time per solve on average**
 calculated from the constants, not measured on the robot yet. They are for the
 solver in this repository only.
 
+### Fast mode with an external Kociemba solver
+
+The same robot solved a cube in **2.48 seconds** when a PC computed the
+solution with Kociemba's two-phase algorithm and sent it to the STM32 over UART
+for execution. This time was measured by the author; a video is still to be
+added. The PC-side program and the UART receiver code are **not part of this
+repository**, and the Kociemba implementation is not my work. The 131.5 moves
+and the 15 seconds above are for the solver in this repository, which runs
+entirely on the STM32.
+
 ## Limitations
 
 * **Open loop.** If a motor skips steps, a cube face slips, or the cube is not
@@ -89,7 +101,9 @@ solver in this repository only.
 
 * Colour sensing (camera) to read the real cube state and to detect slips.
 * Optimised solving (fewer moves) and timer-driven step generation.
-* Measured solve times and photos/video of the finished robot.
+* Measured solve times for the built-in solver, and photos/video of the
+  finished robot.
+* Publishing the PC-side Kociemba setup and the UART receiver.
 
 ## Licence
 
