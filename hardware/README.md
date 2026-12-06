@@ -15,7 +15,7 @@ Licensed under CC BY 4.0 (see `LICENSE.md`). Print settings: _to be added_.
 * Controller: STM32F746G-DISCO (STM32F746NGH6, on-board 4.3" touch LCD).
 * Six stepper motors, one per cube face, driven with step/direction signals
   generated in software (`firmware/Core/Src/cube_executor.c`).
-* Frame: 20x20 V-slot aluminium extrusion.
+* Frame: 20x20 aluminium extrusion.
 
 ### Pin map
 

@@ -62,10 +62,11 @@ From the automated tests in `simulation/tests/test_solver.c`:
 | Memory/undefined-behaviour check (AddressSanitizer, UBSan) | clean |
 
 The solver averages about 110 quarter turns and 22 half turns per solve. With
-the step timing in `cube_executor.c` (49 us step pulses, 69 ms pause per move),
-that is roughly **15 seconds of motor time per solve** (up to about 22 s for the
-longest solves). This is calculated from the constants, not measured on the
-robot yet.
+the step timing in `cube_executor.c` (49 us for each half of a step pulse, 69 ms
+pause per move), that is **about 15 seconds of motor time per solve on average**
+(15.1 s calculated; up to about 22 s for the longest solves). These times are
+calculated from the constants, not measured on the robot yet. They are for the
+solver in this repository only.
 
 ## Limitations
 
@@ -80,8 +81,9 @@ robot yet.
   one.
 * **Blocking motor control.** Step pulses are generated with busy-wait delays
   in software, so the CPU does nothing else while a move runs.
-* **Firmware not built in CI.** Only the simulation is built and tested
-  automatically here.
+* **No automated build.** There is no CI. I run the simulation tests by hand
+  (`ctest`), and the firmware has not been compiled from this repository
+  layout.
 
 ## Future work
 

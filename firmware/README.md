@@ -30,9 +30,10 @@ The HAL/CMSIS drivers and FreeRTOS are not stored in this repository (see
    and `Middlewares/`.
 4. Build and flash with an ST-LINK (the board has one on-board).
 
-> Status: the simulation in `../simulation` is built and tested automatically.
-> The firmware has not been compiled from this repository layout, so step 3
-> may need small adjustments on your machine. Please open an issue if it does.
+> Status: the simulation in `../simulation` has automated tests (run them with
+> `ctest`; there is no CI). The firmware has not been compiled from this
+> repository layout, so step 3 may need small adjustments on your machine.
+> Please open an issue if it does.
 
 ## Before you run it
 
